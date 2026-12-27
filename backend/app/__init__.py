@@ -1,0 +1,1 @@
+"""CivicEye FastAPI application package."""

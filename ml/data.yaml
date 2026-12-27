@@ -1,0 +1,13 @@
+# CivicEye RDD2022 YOLO Dataset Configuration
+# Generated/used by ml/scripts/prepare_yolo_dataset.py
+
+path: ./data/processed
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: D00  # Longitudinal Crack
+  1: D10  # Transverse Crack
+  2: D20  # Alligator Crack
+  3: D40  # Pothole
