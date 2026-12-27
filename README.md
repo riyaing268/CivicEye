@@ -15,6 +15,49 @@ CivicEye is a full-stack web application that enables citizens to report road da
 
 ---
 
+## How to Open & Run This Website
+
+Follow these simple steps to open CivicEye in your browser:
+
+1. **Clone the repository** (skip if you already have the project folder):
+   ```powershell
+   git clone https://github.com/riyaing268/CivicEye.git
+   cd CivicEye
+   ```
+2. **Start the Backend API (Terminal 1):**
+   ```powershell
+   cd backend
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements-dev.txt
+   Copy-Item .env.example .env
+   uvicorn app.main:app --reload --port 8000
+   ```
+   Wait until you see `Application startup complete.`
+3. **Start the Frontend Website (Terminal 2 — open a new terminal):**
+   ```powershell
+   cd frontend
+   npm install
+   Copy-Item .env.example .env
+   npm run dev
+   ```
+4. **Open the website in your browser:**
+   - **Website:** `http://127.0.0.1:5173/` (you should see the green **API Online** badge in the top-right corner)
+   - **API Health Check:** `http://127.0.0.1:8000/api/v1/health`
+   - **Interactive API Docs (Swagger):** `http://127.0.0.1:8000/docs`
+5. **Explore the pages:**
+   - Click **`Register`** to create a citizen account and log in.
+   - Open **`Report Damage`** (`/report`) to upload a road image, run AI detection, capture GPS location, and submit a report.
+   - Open **`My Reports`** (`/my-reports`) and **`Map View`** (`/map`) to track your submitted reports and map pin.
+   - *(Optional)* Create an admin account to access **`Admin Dashboard`** (`/admin`) and **`Manage Reports`** (`/admin/reports`):
+     ```powershell
+     cd backend
+     .\.venv\Scripts\python.exe scripts/create_admin.py --name "Admin" --email admin@civiceye.local --password "ChangeThisStrongPass"
+     ```
+     Then log in with those credentials to filter reports and update statuses.
+
+---
+
 ## Features
 
 ### Citizen Module
